@@ -1,0 +1,6 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* React Flow 기본 스타일 */
+@import '@xyflow/react/dist/style.css';
