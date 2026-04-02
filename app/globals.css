@@ -4,3 +4,7 @@
 
 /* React Flow 기본 스타일 */
 @import '@xyflow/react/dist/style.css';
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

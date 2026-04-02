@@ -36,6 +36,57 @@ const MOCK: Record<BrainstormStyle, (keyword: string) => MockTemplate[]> = {
   ],
 };
 
+// ─── 노드 확장(expand) Mock 데이터 ───────────────────────────────
+// 부모 노드 레이블 기반으로 3개의 자식 노드를 생성한다.
+
+const EXPAND_TEMPLATES: Record<BrainstormStyle, (label: string) => MockTemplate[]> = {
+  creative: (label) => [
+    { label: `${label} — 더 색다른 형태로`,    category: 'idea' },
+    { label: `${label}에서 영감받은 것은?`,    category: 'question' },
+    { label: `${label}을 시각적으로 표현하기`, category: 'note' },
+  ],
+  practical: (label) => [
+    { label: `${label} — 실행 계획 세우기`,    category: 'action' },
+    { label: `${label}의 리스크는?`,            category: 'question' },
+    { label: `${label} 성공 지표 정의`,         category: 'note' },
+  ],
+  wild: (label) => [
+    { label: `${label}을 극단까지 밀어붙이면?`, category: 'idea' },
+    { label: `${label} × 전혀 다른 분야`,        category: 'idea' },
+    { label: `${label}이 불가능한 이유`,          category: 'question' },
+  ],
+};
+
+// 부모 기준 오른쪽으로 팬 형태로 배치
+const EXPAND_OFFSETS = [
+  { x: 270, y: -170 },
+  { x: 290, y:    0 },
+  { x: 270, y:  170 },
+];
+
+/** 부모 노드를 확장해 자식 노드 3개를 생성한다 */
+export function buildExpandNodes(
+  parentId: string,
+  parentLabel: string,
+  parentPosition: { x: number; y: number },
+  style: BrainstormStyle,
+): IdeaNode[] {
+  const templates = EXPAND_TEMPLATES[style](parentLabel);
+  return templates.map((t, i) => ({
+    id: uuidv4(),
+    type: 'idea' as const,
+    position: {
+      x: parentPosition.x + EXPAND_OFFSETS[i].x,
+      y: parentPosition.y + EXPAND_OFFSETS[i].y,
+    },
+    data: {
+      label: t.label,
+      category: t.category,
+      parentId,
+    },
+  }));
+}
+
 // ─── 노드 배치 레이아웃 (3×2 그리드) ─────────────────────────────
 // 캔버스 중앙 하단에 새 노드 6개를 고르게 배치한다.
 const LAYOUT_OFFSETS = [

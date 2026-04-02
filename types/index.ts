@@ -5,6 +5,7 @@ export interface IdeaNodeData extends Record<string, unknown> {
   label: string;
   description?: string;
   category?: IdeaCategory;
+  parentId?: string;
 }
 
 export type IdeaCategory = 'idea' | 'question' | 'action' | 'note';
